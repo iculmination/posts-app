@@ -26,7 +26,7 @@
       </div>
       <div class="flex justify-end">
         <button
-          @click="updatePost"
+          @click="updatePost(postData)"
           class="inline-block px-3 py-2 bg-emerald-600 border-emerald-700 text-white text-xs"
         >
           UPDATE
@@ -37,17 +37,8 @@
 </template>
 
 <script setup>
-const route = useRoute();
-const id = route.params.id;
-
-const { data: postData } = await useFetch(`http://localhost:3001/posts/${id}`);
-
-const updatePost = () => {
-  $fetch(`http://localhost:3001/posts/${id}`, {
-    method: "PATCH",
-    body: postData.value,
-  });
-};
+const { getPost, updatePost } = usePost();
+const { data: postData } = await getPost();
 </script>
 
 <style></style>

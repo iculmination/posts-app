@@ -9,19 +9,17 @@
     </div>
     <div class="bg-white w-full p-4 border border-gray-200 mb-4">
       <h3 class="text-lg text-gray-700 mb-2">
-        {{ postData.title }}
+        {{ post.title }}
       </h3>
 
-      <p class="text-xs text-gray-500">{{ postData.content }}</p>
+      <p class="text-xs text-gray-500">{{ post.content }}</p>
     </div>
   </div>
 </template>
 
 <script setup>
-const route = useRoute();
-const { data: postData } = await useFetch(
-  `http://localhost:3001/posts/${route.params.id}`
-);
+const { getPost } = usePost();
+const post = await getPost();
 </script>
 
 <style></style>

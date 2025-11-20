@@ -26,7 +26,7 @@
       </div>
       <div class="flex justify-end">
         <button
-          @click="storePost"
+          @click="storePost(post)"
           class="inline-block px-3 py-2 bg-emerald-600 border-emerald-700 text-white text-xs"
         >
           STORE
@@ -39,12 +39,7 @@
 <script setup>
 const post = reactive({ title: "", content: "" });
 
-const storePost = () => {
-  $fetch("http://localhost:3001/posts", {
-    method: "POST",
-    body: post,
-  });
-};
+const { storePost } = usePost();
 </script>
 
 <style></style>

@@ -4,11 +4,11 @@
       <NuxtLink
         :to="{ name: 'posts-create' }"
         class="inline-block px-3 py-2 bg-sky-600 border-sky-700 text-white text-xs"
-        >CREATE POST</NuxtLink
+        >CREATE POST {{ some }}</NuxtLink
       >
     </div>
     <div
-      v-for="post in postsData"
+      v-for="post in posts"
       class="bg-white w-full p-4 border border-gray-200 mb-4"
     >
       <div class="mb-4">
@@ -45,17 +45,9 @@ useHead({
   },
 });
 
-const { data: postsData, refresh: postsRefresh } = await useFetch(
-  "http://localhost:3001/posts"
-);
+const { getPosts, deletePost } = usePost();
 
-const deletePost = async (id) => {
-  await $fetch(`http://localhost:3001/posts/${id}`, {
-    method: "DELETE",
-  });
-  await postsRefresh();
-  // postsData.value = postsData.value.filter((post) => post.id !== id);
-};
+const posts = await getPosts();
 </script>
 
 <style scoped></style>
