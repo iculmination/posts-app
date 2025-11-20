@@ -1,5 +1,11 @@
 <template>
-  <div class="text-3xl font-bold underline bg-gray-700">
-    <NuxtPage />
+  <div class="bg-gray-50 min-h-screen">
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </div>
 </template>
+
+<script></script>
+
+<style></style>
